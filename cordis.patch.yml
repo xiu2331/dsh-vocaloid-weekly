@@ -1,0 +1,18 @@
+# 中V周刊（dsh-vocaloid-weekly）——bundle 携带的配置层。
+#
+# 只有一段：插入插件自己的 loader 行。`id` 是行标识，profile 的 cordis.patch.yml
+# 可以用它定向覆盖（改 config，或 `disabled: true` 停用）。
+# 注意 `config` 是**整体替换**而非深合并，覆盖时要把想保留的字段一并写全。
+- insert:
+    - id: vocaloid-weekly
+      name: 'dsh-vocaloid-weekly'
+      config:
+        # 上游榜单数据源（eVocalRank，周刊组的官方网页版）。
+        upstream: 'https://www.evocalrank.com/data'
+        # Host 侧缓存多少毫秒。上游每天两更、每周出一期，10 分钟足够新，
+        # 又不会把上游当自家接口刷。
+        cacheTtlMs: 600000
+        # 单次上游请求的超时毫秒数。
+        timeoutMs: 15000
+        # 期号切换器里最多列出多少期往期。
+        historyLimit: 30
